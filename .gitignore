@@ -1,0 +1,22 @@
+# Laravel
+click-tracker/vendor/
+click-tracker/node_modules/
+click-tracker/.env
+click-tracker/storage/*.key
+click-tracker/storage/framework/cache/*
+click-tracker/storage/framework/sessions/*
+click-tracker/storage/framework/views/*
+click-tracker/storage/logs/*
+click-tracker/bootstrap/cache/*
+click-tracker/database/database.sqlite
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Temporary files
+*.log
+*.tmp
+preview_dashboard.html
+admin_dashboard_code/
