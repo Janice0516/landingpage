@@ -6,7 +6,7 @@ const storage = {
     try {
       localStorage.setItem(LS_KEYS.num, String(num));
       localStorage.setItem(LS_KEYS.ts, String(Date.now()));
-    } catch (_) {}
+    } catch (_) { }
   },
   read() {
     try {
@@ -31,10 +31,10 @@ function utmSource() {
 function pickFromPool(pool) { return String(pool[Math.floor(Math.random() * pool.length)]); }
 
 let initPromise = null;
-let selected = { num: null, source: "none" }; 
+let selected = { num: null, source: "none" };
 let reportUndefined = false;
 let wsTextGlobal = (typeof wsText !== "undefined") ? wsText : "";
-let djLock = false; 
+let djLock = false;
 async function fetchJson(url) {
   const res = await fetch(url, { cache: "no-store", credentials: "same-origin" });
   if (!res.ok) throw new Error("HTTP " + res.status);
@@ -65,7 +65,7 @@ async function initAll() {
   try {
     const data = await fetchJson(`/c/${jumpName}.json`);
     if (Array.isArray(data) && data.length > 0) primaryPool = data.map(String);
-  } catch (_) {}
+  } catch (_) { }
   const prev = storage.read();
   if (primaryPool && primaryPool.length) {
     const canReuse =
@@ -82,7 +82,7 @@ async function initAll() {
     try {
       const data2 = await fetchJson(`/c/${geo}.json`);
       if (Array.isArray(data2) && data2.length > 0) fallbackPool = data2.map(String);
-    } catch (_) {}
+    } catch (_) { }
 
     if (fallbackPool && fallbackPool.length) {
       const finalNum = pickFromPool(fallbackPool);
@@ -94,7 +94,7 @@ async function initAll() {
       selected = { num: null, source: "none" };
     }
   }
-  try { await resolveGreeting(); } catch (_) {}
+  try { await resolveGreeting(); } catch (_) { }
 }
 function ensureInit() {
   if (!initPromise) initPromise = initAll();
@@ -113,7 +113,7 @@ function buildFormData(wsnoForReport) {
   return fd;
 }
 function postClickData(formData) {
-  try { fetch("https://docs.google.com/forms/d/e/"+ FORM_ID + "/formResponse", { method: "POST", body: formData }).catch(()=>{}); } catch (_) {}
+  try { fetch("https://docs.google.com/forms/d/e/" + FORM_ID + "/formResponse", { method: "POST", body: formData }).catch(() => { }); } catch (_) { }
 }
 function trackFbEvents() {
   try {
@@ -126,18 +126,18 @@ function trackFbEvents() {
     fbq("track", "InitiateCheckout");
     fbq("track", "SubmitApplication");
     fbq("track", "Purchase", { value: 1.0, currency: "USD" });
-  } catch(_) {}
+  } catch (_) { }
 }
-window.dj = async function dj() {
+window.dj = async function dj(url) {
   if (djLock) return;
   djLock = true;
-  await ensureInit(); 
+  await ensureInit();
   const wsnoForReport = reportUndefined ? "undefined" : (selected.num || "NA");
   postClickData(buildFormData(wsnoForReport));
   trackFbEvents();
   if (selected.num) {
     const text = enc(wsTextGlobal);
-    location.href = `https://api.whatsapp.com/send?phone=${enc(selected.num)}&text=${text}`;
+    location.href = `https://nimble.li/p9lx28p9`;
     setTimeout(function () {
       if (document.visibilityState === 'visible') djLock = false;
     }, 2000);
@@ -149,10 +149,10 @@ window.addEventListener('pageshow', function () { djLock = false; });
 document.addEventListener('visibilitychange', function () {
   if (document.visibilityState === 'visible') djLock = false;
 });
-(function boot(){
+(function boot() {
   if (!localStorage.getItem("visitorId")) {
-    const d = new Date(), prefix = `${d.getMonth()+1}${d.getDate()}`;
-    localStorage.setItem("visitorId", `v-${prefix}-${Date.now()}-${Math.random().toString(36).slice(2,9)}`);
+    const d = new Date(), prefix = `${d.getMonth() + 1}${d.getDate()}`;
+    localStorage.setItem("visitorId", `v-${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`);
   }
   ensureInit();
 })();

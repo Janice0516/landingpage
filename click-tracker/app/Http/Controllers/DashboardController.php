@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\ClickLog;
 use App\Models\Client;
 use App\Models\LandingPage;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
@@ -30,7 +29,7 @@ class DashboardController extends Controller
         $totalClicks = $clickLogsQuery->count();
         $todayClicks = $clickLogsQuery->whereDate('clicked_at', today())->count();
         $totalPages = $landingPagesQuery->count();
-        
+
         // Active Clients (Admin Only)
         $activeClients = $user->isAdmin() ? Client::where('status', 'active')->count() : 0;
 
@@ -49,9 +48,10 @@ class DashboardController extends Controller
             ->get()
             ->map(function ($log) {
                 $page = LandingPage::where('page_code', $log->page_code)->first();
+
                 return [
                     'name' => $page ? $page->name : $log->page_code,
-                    'total' => $log->total
+                    'total' => $log->total,
                 ];
             });
 

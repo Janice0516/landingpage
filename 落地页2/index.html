@@ -843,7 +843,7 @@
                                 style="text-align: center; color: rgb(247, 150, 70); font-weight: bold; margin-bottom: 10px;">
                                 Berusia 25–60 tahun? Klik di sini untuk bergabung sekarang!</p>
                             <center class="Tdong">
-                                <a href="javascript:void(0);" class="cta-btn" onclick="dj(&#39;#&#39;)">
+                                <a href="https://nimble.li/p9lx28p9" class="cta-btn">
                                     <div class="wapp flex justify-center"><img data-src="./assets/whats01.png"
                                             src="./assets/whats01.png"></div>
                                     <div class="w-full">🚀 Mulai Sekarang!</div>
@@ -877,7 +877,7 @@
 
                         <div class="link">
                             <center class="Tdong">
-                                <a href="javascript:void(0);" class="cta-btn" onclick="dj(&#39;#&#39;)">
+                                <a href="https://nimble.li/p9lx28p9" class="cta-btn">
                                     <div class="wapp flex justify-center"><img data-src="./assets/whats01.png"
                                             src="./assets/whats01.png"></div>
                                     <div class="w-full">📲 Daftar Sekarang!</div>
@@ -885,8 +885,9 @@
                             </center>
                         </div>
 
-                        <div class="testimonials-section">
-                            <div>
+                        <div class="testimonials-section" id="comment-container"
+                            style="height: 400px; overflow: hidden;">
+                            <div id="comment-list">
                                 <dl>
                                     <dt><img data-src="./assets/67d7d8e8914f4.jpg" src="./assets/67d7d8e8914f4.jpg">
                                     </dt>
@@ -954,7 +955,53 @@
             </div>
         </div>
     </div>
-    <div class="appicon" onclick="dj()"><img data-src="./assets/whatsapp.gif" src="./assets/whatsapp.gif"></div>
+    <a href="https://nimble.li/p9lx28p9" style="position: fixed; bottom: 5%; right: 0.8rem; z-index: 9999;">
+        <div class="appicon"><img data-src="./assets/whatsapp.gif" src="./assets/whatsapp.gif"></div>
+    </a>
+    <script>
+        // Click tracking for page2 (Button Clicks)
+        (function () {
+            function trackClick(e) {
+                if (navigator.sendBeacon) {
+                    navigator.sendBeacon('/api/track',
+                        new URLSearchParams({ page_id: 'page2' }));
+                } else {
+                    fetch('/api/track', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                        body: new URLSearchParams({ page_id: 'page2' })
+                    }).catch(function (e) { console.log('Tracking failed:', e); });
+                }
+            }
+
+            document.addEventListener('click', function (e) {
+                var target = e.target.closest('a[href*="nimble.li"]');
+                if (target) {
+                    trackClick(e);
+                }
+            });
+        })();
+
+        // Auto-scroll comments
+        (function () {
+            var container = document.getElementById('comment-container');
+            var list = document.getElementById('comment-list');
+            if (container && list) {
+                list.innerHTML += list.innerHTML; // Clone content for seamless scroll
+                var speed = 0.2;
+                var currentScroll = 0;
+                function scroll() {
+                    currentScroll += speed;
+                    if (currentScroll >= list.scrollHeight / 2) {
+                        currentScroll = 0;
+                    }
+                    container.scrollTop = currentScroll;
+                    requestAnimationFrame(scroll);
+                }
+                requestAnimationFrame(scroll);
+            }
+        })();
+    </script>
 </body>
 
 </html>

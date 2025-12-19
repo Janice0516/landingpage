@@ -16,7 +16,7 @@ class TrackController extends Controller
         if ($pageId) {
             ClickLog::create([
                 'page_code' => $pageId,
-                'ip_address' => $request->ip(),
+                'ip_address' => $request->header('CF-Connecting-IP') ?? $request->ip(),
                 'user_agent' => $request->userAgent(),
                 'referrer' => $request->header('referer'),
                 'clicked_at' => now(),

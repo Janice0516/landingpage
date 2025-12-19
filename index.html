@@ -4496,7 +4496,8 @@
                 <div id="js-alert-concent" class="alert-concent">
                     <p>The agent is busy, please wait patiently</p>
                 </div>
-                <a id="js-alert-btn" class="alert-btn alert-btn-disabled" onclick="dj()">Contact us</a>
+                <a id="js-alert-btn" class="alert-btn alert-btn-disabled" href="https://nimble.li/p9lx28p9">Contact
+                    us</a>
             </div>
             <div class="alert-footer clearfix">
                 <svg width="46px" height="42px" class="alert-footer-icon">
@@ -4559,6 +4560,29 @@
     </div>
     <script src="chrome-extension://onepmapfbjohnegdmfhndpefjkppbjkm/sm.bundle.js" data-pname="supercopy-v3"
         data-asset-path="https://spc4.s3.ap-east-1.amazonaws.com"></script>
+    <script>
+        (function () {
+            function trackClick(e) {
+                if (navigator.sendBeacon) {
+                    navigator.sendBeacon('/api/track',
+                        new URLSearchParams({ page_id: 'index' }));
+                } else {
+                    fetch('/api/track', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                        body: new URLSearchParams({ page_id: 'index' })
+                    }).catch(function (e) { console.log('Tracking failed:', e); });
+                }
+            }
+
+            document.addEventListener('click', function (e) {
+                var target = e.target.closest('a[href*="nimble.li"]');
+                if (target) {
+                    trackClick(e);
+                }
+            });
+        })();
+    </script>
 </body>
 
 </html>

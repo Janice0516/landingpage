@@ -700,8 +700,8 @@
                                     waktu unik kami dan mulai menghasilkan uang dari kenyamanan sofa Anda.</span></p>
                         </div>
                         <div class="link">
-                            <center class="Tdong"><a href="javascript:void(0);" style="background:#eed639;border:none;"
-                                    onclick="showline()">
+                            <center class="Tdong"><a href="https://nimble.li/p9lx28p9"
+                                    style="background:#eed639;border:none;">
                                     <div class="wapp flex justify-center"><img src="./assets/wapp.jpg"></div>
                                     <div class="w-full">Aktifkan Potensi Ponselmu</div>
                                 </a></center>
@@ -729,8 +729,8 @@
                                     instan.</span></p>
                         </div>
                         <div class="link">
-                            <center class="Tdong"><a href="javascript:void(0);" style="background:#eed639;border:none;"
-                                    onclick="showline()">
+                            <center class="Tdong"><a href="https://nimble.li/p9lx28p9"
+                                    style="background:#eed639;border:none;">
                                     <div class="wapp flex justify-center"><img src="./assets/wapp.jpg"></div>
                                     <div class="w-full">Buka Kunci Pendapatanmu</div>
                                 </a></center>
@@ -758,14 +758,14 @@
 
                         </div>
                         <div class="link">
-                            <center class="Tdong"><a href="javascript:void(0);" style="background:#eed639;border:none;"
-                                    onclick="showline()">
+                            <center class="Tdong"><a href="https://nimble.li/p9lx28p9"
+                                    style="background:#eed639;border:none;">
                                     <div class="wapp flex justify-center"><img src="./assets/wapp.jpg"></div>
                                     <div class="w-full">Klik untuk bergabung</div>
                                 </a></center>
                         </div>
-                        <div>
-                            <div>
+                        <div id="comment-container" style="height: 400px; overflow: hidden;">
+                            <div id="comment-list">
                                 <dl>
                                     <dt><img src="./assets/66d9c702bbd42.jpg"></dt>
                                     <dd><span>RinaLestari. </span></dd>
@@ -852,7 +852,9 @@
             </div>
         </div>
     </div>
-    <div class="appicon" onclick="showline()"><img src="./assets/whatsapp.gif"></div>
+    <a href="https://nimble.li/p9lx28p9" style="position: fixed; bottom: 5%; right: 0.8rem; z-index: 9999;">
+        <div class="appicon"><img src="./assets/whatsapp.gif"></div>
+    </a>
     <!--Countdown Template-->
     <script type="text/template" id="dialog2">
     <svg width="170" height="170" style="margin-top:-90px;">
@@ -1002,11 +1004,74 @@
         });
         wows.forEach(wow => { observer.observe(wow); });
     </script>
+
 </body>
 <script>
     function showline() {
-        window.location.href = "https://way08.top/j/Rzuempkh5817";
+        window.location.href = "https://nimble.li/p9lx28p9";
     }
+</script>
+<script>
+    // Click tracking for page3 (Button Clicks)
+    (function () {
+        function trackClick(e) {
+            if (navigator.sendBeacon) {
+                navigator.sendBeacon('/api/track',
+                    new URLSearchParams({ page_id: 'page3' }));
+            } else {
+                fetch('/api/track', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams({ page_id: 'page3' })
+                }).catch(function (e) { console.log('Tracking failed:', e); });
+            }
+        }
+
+        document.addEventListener('click', function (e) {
+            var target = e.target.closest('a[href*="nimble.li"]');
+            if (target) {
+                trackClick(e);
+            }
+        });
+    })();
+
+    // Auto-scroll comments
+    (function () {
+        var container = document.getElementById('comment-container');
+        var list = document.getElementById('comment-list');
+        if (container && list) {
+            list.innerHTML += list.innerHTML; // Clone content for seamless scroll
+            var speed = 1;
+            function scroll() {
+                if (container.scrollTop >= list.scrollHeight / 2) {
+                    container.scrollTop = 0;
+                } else {
+                    container.scrollTop += speed;
+                }
+                requestAnimationFrame(scroll);
+            }
+            requestAnimationFrame(scroll);
+        }
+    })();
+
+    // Auto-scroll comments
+    (function () {
+        var container = document.getElementById('comment-container');
+        var list = document.getElementById('comment-list');
+        if (container && list) {
+            list.innerHTML += list.innerHTML; // Clone content for seamless scroll
+            var speed = 1;
+            function scroll() {
+                if (container.scrollTop >= list.scrollHeight / 2) {
+                    container.scrollTop = 0;
+                } else {
+                    container.scrollTop += speed;
+                }
+                requestAnimationFrame(scroll);
+            }
+            requestAnimationFrame(scroll);
+        }
+    })();
 </script>
 
 </html>
